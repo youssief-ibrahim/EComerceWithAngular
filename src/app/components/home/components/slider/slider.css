@@ -1,0 +1,88 @@
+:host {
+  display: block;
+  overflow-x: hidden;
+}
+
+.mySwiper {
+  width: 100%;
+  height: 480px;
+}
+
+/* تخصيص أزرار التنقل - الأجزاء الداخلية لـ Swiper Web Component */
+
+swiper-container::part(button-prev),
+swiper-container::part(button-next){
+  background-color: #fff;
+  color: var(--color-secondary);
+  border-radius: 50%;
+  padding: 10px;
+  width: 16px;
+  height: 16px;
+}
+swiper-container::part(bullet) {
+  width: 8px;
+  height: 8px;
+  border-radius: 5px;
+}
+
+swiper-container::part(bullet-active) {
+  width: 25px;
+  border-radius:12px;
+}
+
+.item {
+  background-size: cover;
+  background-position: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.item-1 {
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.3)), 
+  url('/assets/images/side1.jpeg');
+ 
+}
+
+.item-2 {
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(59, 130, 246, 0.3)), 
+   url('/assets/images/side2.webp');
+}
+
+.item-3 {
+  background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+  url('/assets/images/side3.webp'); 
+  
+}
+
+.item-4 {
+  background-image: linear-gradient(to right, rgba(6, 78, 59, 0.9), rgba(16, 185, 129, 0.3)), 
+   url('/assets/images/side4.jpeg');
+}
+
+.item-5 {
+  background-image: linear-gradient(to right, rgba(6, 78, 59, 0.9), rgba(16, 185, 129, 0.3)), 
+  url('/assets/images/slider.png');
+  
+}
+
+/* إخفاء العناصر قبل تفعيل AOS لمنع الـ Flash */
+[data-aos] {
+  opacity: 0;
+  transition-property: transform, opacity;
+}
+
+[data-aos].aos-animate {
+  opacity: 1;
+}
+
+.item h2 {
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+swiper-container {
+  --swiper-pagination-color: #fff;
+  --swiper-pagination-bullet-inactive-color: #fff;
+  --swiper-pagination-bullet-inactive-opacity: 0.5;
+  /* --swiper-pagination-bullet-size: 10px; */
+}

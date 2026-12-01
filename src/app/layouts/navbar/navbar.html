@@ -1,0 +1,126 @@
+
+
+<header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md shadow-sm">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between h-16 lg:h-16 gap-4">
+      <a routerLink="/" class="shrink-0">
+        <img src="assets/images/freshcart-logo.svg" alt="FreshCart" class="h-8 lg:h-8 w-auto " />
+      </a>
+
+
+      <nav class="hidden xl:flex items-center mt-2 gap-8 text-secondary font-medium cursor-pointer me-auto">
+        <a
+          routerLink="/home"
+          routerLinkActive="text-primary-600"
+          class="hover:text-primary-600 transition-colors"
+          >Home</a
+        >
+        <a
+          routerLink="/shop"
+          routerLinkActive="text-primary-600"
+          class="hover:text-primary-600 transition-colors"
+          >Shop</a
+        >
+        <a
+          routerLink="/categories"
+          routerLinkActive="text-primary-600"
+          class="hover:text-primary-600 transition-colors"
+          >Categories</a
+        >
+        <a
+          routerLink="/brands"
+          routerLinkActive="text-primary-600"
+          class="hover:text-primary-600 transition-colors"
+          >Brands</a
+        >
+      </nav>
+
+      <div class="flex items-center gap-2 ">
+        <a
+          routerLink="/wishlist"
+          class="relative p-2 text-gray-600 hover:bg-gray-50 rounded-full transition-all group"
+        >
+          <i class="fa-regular fa-heart text-lg group-hover:text-danger"></i>
+          <!-- @if (wishCount() > 0) {
+            <span
+              class="absolute top-0 right-0 w-4 h-4 bg-danger text-white text-[10px] flex items-center justify-center rounded-full"
+              >{{ wishCount() }}</span
+            >
+          } -->
+        </a>
+
+        <a
+          routerLink="/cart"
+          class="relative p-2 text-gray-600 hover:bg-gray-50 rounded-full transition-all group"
+        >
+          <i class="fa-solid fa-cart-shopping text-lg  group-hover:text-primary-600"></i>
+          <!-- @if (count() > 0) {
+            <span
+              class="absolute top-0 right-0 w-4 h-4 bg-primary-600 text-white text-[10px] flex items-center justify-center rounded-full"
+              >{{ count() }}</span
+            >
+          } -->
+        </a>
+
+        <div class="hidden lg:flex items-center gap-2 ml-2 border-l pl-4 border-gray-100">
+          @if (logged()) {
+            <button
+              (click)="logOut()"
+              class="text-sm font-semibold text-secondary hover:text-primary-600 transition-colors cursor-pointer"
+            >
+              Sign Out
+            </button>
+          } @else {
+            <a
+              routerLink="/login"
+              class="text-sm font-semibold text-secondary hover:text-primary-600 transition-colors cursor-pointer"
+              >Sign In</a
+            >
+            <a
+              routerLink="/register"
+              class="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-md shadow-primary-600/20 cursor-pointer"
+              >Sign Up</a
+            >
+          }
+        </div>
+
+        <button
+          (click)="isMenuOpen = !isMenuOpen"
+          class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-gray-50 text-secondary"
+        >
+          <i
+            [class]="isMenuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars-staggered'"
+            class="text-xl"
+          ></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+@if (isMenuOpen) {
+  <div class="fixed inset-0 z-50 lg:hidden">
+    <div class="fixed inset-0 bg-secondary/40 backdrop-blur-sm" (click)="isMenuOpen = false"></div>
+    <div class="fixed top-0 right-0 h-full w-72 bg-white shadow-2xl p-6 transition-transform">
+      <div class="flex flex-col gap-6 ">
+        <img src="assets/images/freshcart-logo.svg" alt="FreshCart" class="h-8 w-fit mb-4" />
+        <a
+          routerLink="/home"
+          routerLinkActive="text-primary-600"
+          class="text-lg font-medium border-b pb-2 border-gray-50 hover:text-primary-600"
+          >Home</a
+        >
+        <a
+          routerLink="/shop"
+          routerLinkActive="text-primary-600"
+          class="text-lg font-medium border-b pb-2 border-gray-50 hover:text-primary-600"
+          >Shop</a
+        >
+        <a
+          routerLink="/login"
+          class="text-center py-3 rounded-xl border-2 hover:text-gray-50 hover:bg-primary-600 border-primary-600 text-primary-600 font-bold  hover:transition-all duration-500"
+          >Sign In</a
+        >
+      </div>
+    </div>
+  </div>
+}
