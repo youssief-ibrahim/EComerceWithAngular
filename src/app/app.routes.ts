@@ -23,7 +23,7 @@ export const routes: Routes = [
   { path: 'brands', component: Brands,title:"brands" },
   { path: 'categories', component: Categories,title:"categories" },
   { path: 'withlist', component: Wishlist,title:"withlist" },
-  { path: 'detalis/:id', component: Detalis,title:"detalis" },
+  { path: 'detalis/:id/:slug', component: Detalis,title:"detalis" },
   { path: 'allorders', component:Allorders,title:"allOrders" },
   { path: 'orders/:id', component:Orders,title:"orders" },
   { path: 'ckeckout', component:Checkout,title:"ckeckout", canActivate:[authGuard] },

@@ -39,9 +39,9 @@ swiper-container::part(bullet-active) {
 }
 
 .item-1 {
-  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.3)), 
-  url('/assets/images/side1.jpeg');
- 
+  background-image: linear-gradient(to right, rgba(6, 78, 59, 0.9), rgba(16, 185, 129, 0.3)), 
+  url('/assets/images/slider.png');
+  
 }
 
 .item-2 {
@@ -61,11 +61,10 @@ swiper-container::part(bullet-active) {
 }
 
 .item-5 {
-  background-image: linear-gradient(to right, rgba(6, 78, 59, 0.9), rgba(16, 185, 129, 0.3)), 
-  url('/assets/images/slider.png');
-  
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.3)), 
+  url('/assets/images/side1.jpeg');
+ 
 }
-
 /* إخفاء العناصر قبل تفعيل AOS لمنع الـ Flash */
 [data-aos] {
   opacity: 0;
