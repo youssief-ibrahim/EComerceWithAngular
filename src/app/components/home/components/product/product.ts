@@ -4,6 +4,7 @@ import { IProduct } from '../../../../core/interfaces/iproduct';
 import { ProductCard } from '../../../../shard/ui/product-card/product-card';
 import { SearchTextPipe } from '../../../../core/pipes/search-text-pipe';
 import { FormsModule } from '@angular/forms';
+import { CartService } from '../../../../core/services/cart/cart-service';
 
 @Component({
   selector: 'app-product',
@@ -13,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class Product implements OnInit{
    private readonly productsService = inject(ProductService);
+   private readonly cartService = inject(CartService);
     productList = signal<IProduct[]>([]);
     textSearch:string="";
     ngOnInit(): void {
