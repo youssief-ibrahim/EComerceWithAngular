@@ -16,7 +16,8 @@ export class Product implements OnInit{
    private readonly productsService = inject(ProductService);
    private readonly cartService = inject(CartService);
     productList = signal<IProduct[]>([]);
-    textSearch:string="";
+    // textSearch:string="";
+    textSearch=signal<string>("");
     ngOnInit(): void {
       this.getAllProductsData();
     }

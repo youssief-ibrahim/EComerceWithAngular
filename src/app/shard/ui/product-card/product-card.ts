@@ -16,9 +16,7 @@ export class ProductCard {
 
   addtoCart(id:string):void{
    this.cartService.addProductToCart(id).subscribe({
-    next:(value)=> {
-      console.log(value.data);
-    },
+   
    })
   }
 }
