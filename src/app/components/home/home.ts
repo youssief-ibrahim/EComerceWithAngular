@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Slider } from './components/slider/slider';
 import { HomeCategory } from './components/home-category/home-category';
 import { Product } from './components/product/product';

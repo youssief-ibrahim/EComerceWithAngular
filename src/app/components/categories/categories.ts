@@ -20,10 +20,7 @@ export class Categories implements OnInit {
     this.categoryService.getAllCategories().subscribe({
       next: (res) => {
         this.categoriesList.set(res.data);
-      },
-      error: (err) => {
-        console.log(err);
-      },
+      }
     });
   }
 }

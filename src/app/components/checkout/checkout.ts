@@ -53,7 +53,7 @@ ngOnInit(): void {
       } else {
         this.orderService.createcashorder(this.cartId(), this.checkOutForm.value)
           .subscribe((res) => {
-            console.log(res);
+          
             if (res.status == 'success') {
               this.router.navigate(['/allorders']);
             }

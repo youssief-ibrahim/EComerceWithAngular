@@ -36,10 +36,7 @@ export class Cart implements OnInit {
     next:(value)=> {
       console.log(value)
       this.cartDetals.set(value.data);
-    },
-    error:(err)=> {
-      console.log(err)
-    },
+    }
    })
   }
 
@@ -48,10 +45,7 @@ export class Cart implements OnInit {
     next:(value)=> {
       console.log(value)
       this.cartDetals.set(value.data);
-    },
-    error:(err)=> {
-      console.log(err)
-    },
+    }
    })
   }
 
@@ -63,10 +57,7 @@ export class Cart implements OnInit {
       {
         this.cartDetals.set({ products: [], totalCartPrice: 0 } as any);
       }
-    },
-    error:(err)=> {
-      console.log(err)
-    },
+    }
    })
   }
 }

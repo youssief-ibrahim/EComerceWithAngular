@@ -61,10 +61,7 @@ export class Detalis implements OnInit {
     this.productService.getSpecificProducts(id).subscribe({
       next: (res) => {
         this.detalsproduct.set(res.data);
-      },
-      error: (err) => {
-        console.log(err);
-      },
+      }
     });
   }
 
