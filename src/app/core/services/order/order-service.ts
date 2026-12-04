@@ -11,18 +11,10 @@ export class OrderService {
  private readonly httpClient=inject(HttpClient)
    private platformId = inject(PLATFORM_ID);
 
-  myheader: any = {
-    token: isPlatformBrowser(this.platformId)
-      ? localStorage.getItem('userToken')
-      : ''
-  };
   createcashorder(paymentId:string,shippingDetalis:object):Observable<any>{
     return this.httpClient.post(environment.baseUrl+`/api/v1/orders/${paymentId}`,
       {
         "shippingAddress":shippingDetalis
-      },
-      {
-        headers:this.myheader
       }
     );
   }
@@ -30,9 +22,6 @@ export class OrderService {
     return this.httpClient.post(environment.baseUrl+`/api/v1/orders/checkout-session/${paymentId}?${environment.url}`,
       {
         "shippingAddress":shippingDetalis
-      },
-      {
-        headers:this.myheader
       }
     );
   }
