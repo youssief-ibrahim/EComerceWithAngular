@@ -39,7 +39,7 @@ userData=signal<any>(null);
     let token=localStorage.getItem("userToken");
       if(token)
       {
-       this.userData= jwtDecode(token);
+       this.userData.set(jwtDecode(token));
       }
     }
   }

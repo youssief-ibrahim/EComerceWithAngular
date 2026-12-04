@@ -26,7 +26,6 @@ export class Cart implements OnInit {
    {
      this.cartService.getProductOfCartt().subscribe({
       next:(value)=> {
-        console.log(value.data);
         this.cartDetals.set(value.data);
       },
     })

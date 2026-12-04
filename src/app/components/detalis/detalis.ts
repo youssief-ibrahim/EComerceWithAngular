@@ -11,6 +11,8 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { ProductService } from '../../core/services/product/product-service';
 import { IProduct } from '../../core/interfaces/iproduct';
+import { CartService } from '../../core/services/cart/cart-service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-detalis',
@@ -22,6 +24,8 @@ export class Detalis implements OnInit {
 
   private readonly activeroute = inject(ActivatedRoute);
   private readonly productService = inject(ProductService);
+  private readonly cartService=inject(CartService);
+  private readonly toastrService=inject(ToastrService);
 
   @ViewChild('swiperMain') swiperMain!: ElementRef;
 
@@ -43,6 +47,14 @@ export class Detalis implements OnInit {
         this.getspacificProduct(productid!);
       }
     });
+  }
+
+  addtoCart(id:string):void{
+     this.cartService.addProductToCart(id).subscribe({
+    next:(value)=> {
+      this.toastrService.success(value.message.split(" ",3).join(" "),"",{ progressBar: true, closeButton: true})
+    },
+   })
   }
 
   getspacificProduct(id: string): void {

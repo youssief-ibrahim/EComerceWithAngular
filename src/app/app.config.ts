@@ -1,3 +1,4 @@
+import { provideToastr } from 'ngx-toastr';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 
@@ -10,7 +11,8 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes,withViewTransitions(),withInMemoryScrolling({scrollPositionRestoration:"top"})),
-     provideClientHydration(withEventReplay()),
+    provideToastr(),
+    provideClientHydration(withEventReplay()),
     provideHttpClient(withFetch())
   ]
 };
