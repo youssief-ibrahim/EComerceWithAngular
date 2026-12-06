@@ -28,7 +28,7 @@ body {
   font-family: 'Exo', sans-serif;
 }
 
-/* 
+
 .ngx-pagination {
   display: flex;
   justify-content: center;
@@ -91,9 +91,4 @@ body {
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
-} */
-
-/* swiper-container {
-  --swiper-pagination-color: #0aad0a;
-  --swiper-theme-color: #0aad0a;
-} */
+}

@@ -23,24 +23,25 @@ export class Navbar implements OnInit {
   ngOnInit(): void {
     //Called after the constructor, initializing input properties, and the first call to ngOnChanges.
     //Add 'implements OnInit' to the class.
-  
+    
      if(isPlatformBrowser(this.pLATFORM_ID))
    {
-     this.cartService.getProductOfCartt().subscribe({
+    const token=localStorage.getItem("userToken");
+    if(token)
+    {
+      this.getcarcount();
+      this.authService.isLogged.set(true);
+    }
+   }
+  
+}
+
+  getcarcount():void{
+   this.cartService.getProductOfCartt().subscribe({
       next:(value)=> {
        this.cartService.cartnumber.set(value.numOfCartItems);
       },
     })
-   }
-   
-    // this.cartService.cartnumber.subscribe((data)=>{
-    //     this.countnumber=data;
-    // })
-  
-}
-
-  getcartitems():void{
-   
   }
 
   logOut(): void {

@@ -5,10 +5,11 @@ import { ProductCard } from '../../../../shard/ui/product-card/product-card';
 import { SearchTextPipe } from '../../../../core/pipes/search-text-pipe';
 import { FormsModule } from '@angular/forms';
 import { CartService } from '../../../../core/services/cart/cart-service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-product',
-  imports: [ProductCard,SearchTextPipe,FormsModule],
+  imports: [ProductCard, SearchTextPipe, FormsModule, RouterLink],
   templateUrl: './product.html',
   styleUrl: './product.css',
 })

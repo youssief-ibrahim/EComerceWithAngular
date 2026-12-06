@@ -100,27 +100,99 @@
 </header>
 @if (isMenuOpen) {
   <div class="fixed inset-0 z-50 lg:hidden">
-    <div class="fixed inset-0 bg-secondary/40 backdrop-blur-sm" (click)="isMenuOpen = false"></div>
-    <div class="fixed top-0 right-0 h-full w-72 bg-white shadow-2xl p-6 transition-transform">
-      <div class="flex flex-col gap-6 ">
-        <img src="assets/images/freshcart-logo.svg" alt="FreshCart" class="h-8 w-fit mb-4" />
-        <a
-          routerLink="/home"
-          routerLinkActive="text-primary-600"
-          class="text-lg font-medium border-b pb-2 border-gray-50 hover:text-primary-600"
-          >Home</a
-        >
-        <a
-          routerLink="/shop"
-          routerLinkActive="text-primary-600"
-          class="text-lg font-medium border-b pb-2 border-gray-50 hover:text-primary-600"
-          >Shop</a
-        >
-        <a
-          routerLink="/login"
-          class="text-center py-3 rounded-xl border-2 hover:text-gray-50 hover:bg-primary-600 border-primary-600 text-primary-600 font-bold  hover:transition-all duration-500"
-          >Sign In</a
-        >
+
+    <!-- Overlay -->
+    <div
+      class="fixed inset-0 bg-secondary/40 backdrop-blur-sm"
+      (click)="isMenuOpen = false"
+    ></div>
+
+    <!-- Menu -->
+    <div class="fixed top-0 right-0 h-full w-72 bg-white shadow-2xl p-6">
+
+      <div class="flex flex-col gap-6">
+
+        <img
+          src="assets/images/freshcart-logo.svg"
+          alt="FreshCart"
+          class="h-8 w-fit mb-4"
+        />
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-col gap-6">
+
+          <a
+            routerLink="/home"
+            routerLinkActive="text-primary-600"
+            (click)="isMenuOpen = false"
+            class="text-lg font-medium border-b pb-2 border-gray-50 hover:text-primary-600"
+          >
+            Home
+          </a>
+
+          <a
+            routerLink="/shop"
+            routerLinkActive="text-primary-600"
+            (click)="isMenuOpen = false"
+            class="text-lg font-medium border-b pb-2 border-gray-50 hover:text-primary-600"
+          >
+            Shop
+          </a>
+
+          <a
+            routerLink="/categories"
+            routerLinkActive="text-primary-600"
+            (click)="isMenuOpen = false"
+            class="text-lg font-medium border-b pb-2 border-gray-50 hover:text-primary-600"
+          >
+            Categories
+          </a>
+
+          <a
+            routerLink="/brands"
+            routerLinkActive="text-primary-600"
+            (click)="isMenuOpen = false"
+            class="text-lg font-medium border-b pb-2 border-gray-50 hover:text-primary-600"
+          >
+            Brands
+          </a>
+
+        </nav>
+
+        <!-- Authentication Buttons -->
+        @if (logged()) {
+
+          <button
+            (click)="logOut(); isMenuOpen = false"
+            class="text-center py-3 rounded-xl border-2 border-red-600 text-red-600 font-bold hover:bg-red-600 hover:text-white transition-all duration-300"
+          >
+            Sign Out
+          </button>
+
+        } @else {
+
+          <div class="flex flex-col gap-3">
+
+            <a
+              routerLink="/login"
+              (click)="isMenuOpen = false"
+              class="text-center py-3 rounded-xl border-2 border-primary-600 text-primary-600 font-bold hover:text-white hover:bg-primary-600 transition-all duration-300"
+            >
+              Sign In
+            </a>
+
+            <a
+              routerLink="/register"
+              (click)="isMenuOpen = false"
+              class="text-center py-3 rounded-xl bg-primary-600 text-white font-bold hover:bg-primary-700 transition-all duration-300"
+            >
+              Sign Up
+            </a>
+
+          </div>
+
+        }
+
       </div>
     </div>
   </div>
