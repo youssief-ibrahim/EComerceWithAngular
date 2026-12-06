@@ -20,7 +20,12 @@ export class ProductCard {
   addtoCart(id:string):void{
    this.cartService.addProductToCart(id).subscribe({
     next:(value)=> {
+      this.cartService.cartnumber.set(value.numOfCartItems);
+      console.log(this.cartService.cartnumber);
       this.toastrService.success(value.message.split(" ",3).join(" "),"",{ progressBar: true, closeButton: true})
+    },
+    error:(err)=> {
+      console.log(err);
     },
    })
   }

@@ -1,6 +1,8 @@
 import { Component, computed, inject, OnInit, PLATFORM_ID, Signal } from '@angular/core';
 import { AuthService } from '../../core/services/auth/auth-service';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { CartService } from '../../core/services/cart/cart-service';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-navbar',
@@ -10,16 +12,35 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class Navbar implements OnInit {
    private readonly authService = inject(AuthService);
+   private readonly cartService = inject(CartService);
   private readonly pLATFORM_ID = inject(PLATFORM_ID);
   logged:Signal<boolean> = computed(() => this.authService.isLogged());
 
   isMenuOpen = false;
+
+  navCartcount:Signal<number>=computed(()=>this.cartService.cartnumber());  //معتمد علي Signal 
  
   ngOnInit(): void {
     //Called after the constructor, initializing input properties, and the first call to ngOnChanges.
     //Add 'implements OnInit' to the class.
-    if(this.logged())
-     this.authService.isLogged.set(true);
+  
+     if(isPlatformBrowser(this.pLATFORM_ID))
+   {
+     this.cartService.getProductOfCartt().subscribe({
+      next:(value)=> {
+       this.cartService.cartnumber.set(value.numOfCartItems);
+      },
+    })
+   }
+   
+    // this.cartService.cartnumber.subscribe((data)=>{
+    //     this.countnumber=data;
+    // })
+  
+}
+
+  getcartitems():void{
+   
   }
 
   logOut(): void {

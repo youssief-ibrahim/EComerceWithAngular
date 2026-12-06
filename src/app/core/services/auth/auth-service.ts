@@ -15,7 +15,7 @@ private readonly  _HttpClient=inject(HttpClient);
 private readonly _Router=inject(Router);
 private readonly platformService=inject(PlatformService);
 isLogged = signal<boolean>(false);
-userData=signal<any>(null);
+userData =signal<any>(null);
 
   signUp(data:object):Observable<any>{
     return this._HttpClient.post(`${environment.baseUrl}/api/v1/auth/signup`,data)

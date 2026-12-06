@@ -1,8 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, PLATFORM_ID } from '@angular/core';
-import { Observable } from 'rxjs';
+import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root',
@@ -10,6 +9,7 @@ import { isPlatformBrowser } from '@angular/common';
 export class CartService {
   _HttpClient=inject(HttpClient)
 
+  cartnumber=signal<number>(0);
 
   addProductToCart(id:string):Observable<any>{
     return this._HttpClient.post(`${environment.baseUrl}/api/v1/cart`,

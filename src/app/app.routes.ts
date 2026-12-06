@@ -1,33 +1,64 @@
+
 import { Routes } from '@angular/router';
-import { Login } from './components/login/login';
-import { Register } from './components/register/register';
 import { Home } from './components/home/home';
-import { Brands } from './components/brands/brands';
-import { Categories } from './components/categories/categories';
-import { Detalis } from './components/detalis/detalis';
-import { Allorders } from './components/allorders/allorders';
-import { Orders } from './components/orders/orders';
-import { Forgetpassword } from './components/forgetpassword/forgetpassword';
-import { Notfound } from './components/notfound/notfound';
-import { Wishlist } from './components/wishlist/wishlist';
-import { Checkout } from './components/checkout/checkout';
+import { Shop } from './components/shop/shop';
 import { authGuard } from './core/guards/auth-guard';
 import { areadyLoginGuard } from './core/guards/aready-login-guard';
 
-
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'home', component: Home,title:"home" },
-  { path: 'shop',loadComponent: () =>import('./components/shop/shop').then(c => c.Shop),title: 'Shop'},
-  { path: 'cart', loadComponent: () =>import('./components/cart/cart').then(c =>c.Cart),title:"cart" },
-  { path: 'brands', component: Brands,title:"brands" },
-  { path: 'categories', component: Categories,title:"categories" },
-  { path: 'withlist', component: Wishlist,title:"withlist" },
-  { path: 'detalis/:id/:slug', component: Detalis,title:"detalis" },
-  { path: 'allorders', component:Allorders,title:"allOrders" },
-  { path: 'ckeckout/:id', component:Checkout,title:"ckeckout", canActivate:[authGuard] },
-  { path: 'login', component: Login,title:'login' ,canActivate:[areadyLoginGuard]},
-  { path: 'register', component: Register,title:'register',canActivate:[areadyLoginGuard] },
-  { path: 'forgetPassword', component: Forgetpassword,title:"forgetPassword",canActivate:[areadyLoginGuard] },
-  { path: '**', component: Notfound , title:"Notfound"}
+
+  // Eager Loading
+  { path: 'home', component: Home, title: 'home' },
+  { path: 'shop', component: Shop, title: 'Shop' },
+
+  // Lazy Loading
+  {
+    path: 'cart',loadComponent: () =>import('./components/cart/cart').then(c => c.Cart),
+    title: 'cart'
+  },
+  {
+    path: 'brands',loadComponent: () =>import('./components/brands/brands').then(c => c.Brands),
+    title: 'brands'
+  },
+  {
+    path: 'categories',loadComponent: () =>import('./components/categories/categories').then(c => c.Categories),
+    title: 'categories'
+  },
+  {
+    path: 'withlist',loadComponent: () =>import('./components/wishlist/wishlist').then(c => c.Wishlist),
+    title: 'withlist'
+  },
+  {
+    path: 'detalis/:id/:slug',loadComponent: () =>import('./components/detalis/detalis').then(c => c.Detalis),
+    title: 'detalis'
+  },
+  {
+    path: 'allorders',loadComponent: () =>import('./components/allorders/allorders').then(c => c.Allorders),
+    title: 'allOrders'
+  },
+  {
+    path: 'ckeckout/:id',loadComponent: () =>import('./components/checkout/checkout').then(c => c.Checkout),
+    title: 'ckeckout',
+    canActivate: [authGuard]
+  },
+  {
+    path: 'login',loadComponent: () =>import('./components/login/login').then(c => c.Login),
+    title: 'login',
+    canActivate: [areadyLoginGuard]
+  },
+  {
+    path: 'register',loadComponent: () =>import('./components/register/register').then(c => c.Register),
+    title: 'register',
+    canActivate: [areadyLoginGuard]
+  },
+  {
+    path: 'forgetPassword',loadComponent: () =>import('./components/forgetpassword/forgetpassword').then(c => c.Forgetpassword),
+    title: 'forgetPassword',
+    canActivate: [areadyLoginGuard]
+  },
+  {
+    path: '**',loadComponent: () =>import('./components/notfound/notfound').then(c => c.Notfound),
+    title: 'Notfound'
+  }
 ];

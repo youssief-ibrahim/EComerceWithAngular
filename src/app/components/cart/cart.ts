@@ -15,6 +15,7 @@ export class Cart implements OnInit {
  private platformId = inject(PLATFORM_ID);
 
 
+
  cartDetals=signal<ICart>({} as ICart);
 
   ngOnInit(): void {
@@ -36,6 +37,7 @@ export class Cart implements OnInit {
     next:(value)=> {
       console.log(value)
       this.cartDetals.set(value.data);
+      this.cartService.cartnumber.set(value.numOfCartItems);
     }
    })
   }
@@ -45,6 +47,7 @@ export class Cart implements OnInit {
     next:(value)=> {
       console.log(value)
       this.cartDetals.set(value.data);
+      this.cartService.cartnumber.set(value.numOfCartItems);
     }
    })
   }
@@ -56,6 +59,7 @@ export class Cart implements OnInit {
       if(value.message=="success")
       {
         this.cartDetals.set({ products: [], totalCartPrice: 0 } as any);
+        this.cartService.cartnumber.set(0);
       }
     }
    })
