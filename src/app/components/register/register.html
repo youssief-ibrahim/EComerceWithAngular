@@ -241,14 +241,9 @@
       <div class="pt-2">
         <button
           type="submit"
-          [disabled]="isloding()"
           class="w-full cursor-pointer bg-green-600 hover:bg-green-700 text-white font-medium py-3 rounded-lg transition duration-200 flex items-center justify-center gap-2"
         >
           <i class="fa-solid fa-user-plus"></i> Create My Account
-          @if(isloding())
-          {
-            <span><i class="fas fa-spinner"></i></span>
-          }
         </button>
       </div>
 

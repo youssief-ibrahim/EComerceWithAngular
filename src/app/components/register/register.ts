@@ -11,8 +11,6 @@ import { Router, RouterLink } from '@angular/router';
 })
 export class Register {
 
-  isloding=signal<boolean>(false);
-
    private readonly formBuilder= inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
@@ -37,11 +35,9 @@ export class Register {
   submitForm(): void {
     if (this.registerForm.valid) {
       // console.log(this.registerForm.value);
-      this.isloding.set(true);
       this.authService.signUp(this.registerForm.value).subscribe({
         next:(res)=> {
           if (res.message == 'success') {
-             this.isloding.set(false);
           this.router.navigate(['/login']);
         }
         },
