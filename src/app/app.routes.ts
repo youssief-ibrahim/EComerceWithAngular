@@ -26,7 +26,7 @@ export const routes: Routes = [
     title: 'categories'
   },
   {
-    path: 'withlist',loadComponent: () =>import('./components/wishlist/wishlist').then(c => c.Wishlist),
+    path: 'wishlist',loadComponent: () =>import('./components/wishlist/wishlist').then(c => c.Wishlist),
     title: 'withlist'
   },
   {

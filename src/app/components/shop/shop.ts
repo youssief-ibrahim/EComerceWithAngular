@@ -4,10 +4,11 @@ import { ProductService } from '../../core/services/product/product-service';
 import { ProductCard } from '../../shard/ui/product-card/product-card';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { SortProductsPipe } from '../../core/pipes/sort-products-pipe';
 
 @Component({
   selector: 'app-shop',
-  imports: [ProductCard,RouterLink,NgxPaginationModule],
+  imports: [ProductCard,RouterLink,NgxPaginationModule,SortProductsPipe],
   templateUrl: './shop.html',
   styleUrl: './shop.css',
 })
@@ -22,6 +23,9 @@ export class Shop implements OnInit {
 
     productList = signal<IProduct[]>([]);
     categoryName = signal('');
+    sortBy = signal<string>('latest');
+
+
     ngOnInit(): void {
       this.activatedRoute.queryParamMap.subscribe({
         next:(params)=> {
@@ -80,4 +84,10 @@ export class Shop implements OnInit {
       }
     });
   }
+
+  onSortChange(event: Event): void {
+  const value = (event.target as HTMLSelectElement).value;
+  this.sortBy.set(value);
+}
+
 }

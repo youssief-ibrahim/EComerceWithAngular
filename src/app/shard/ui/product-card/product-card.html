@@ -18,6 +18,7 @@
       class="absolute top-3 right-[-50px] group-hover:right-3 transition-all duration-300 flex flex-col gap-2"
     >
       <button
+       (click)="addtoWishList( product()._id)"
         class="w-9 h-9 bg-white rounded-xl shadow-md flex items-center justify-center text-gray-400 hover:text-danger hover:bg-red-50 transition-colors"
         aria-label="Add to wishlist"
       >

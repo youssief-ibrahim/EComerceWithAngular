@@ -32,6 +32,7 @@ export class Cart implements OnInit {
     })
    }
   }
+  
   removeItem(id:string):void{
    this.cartService.removeSpacfecProduct(id).subscribe({
     next:(value)=> {

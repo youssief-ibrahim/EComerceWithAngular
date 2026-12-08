@@ -13,6 +13,7 @@ import { ProductService } from '../../core/services/product/product-service';
 import { IProduct } from '../../core/interfaces/iproduct';
 import { CartService } from '../../core/services/cart/cart-service';
 import { ToastrService } from 'ngx-toastr';
+import { WishlistService } from '../../core/services/wishlist/wishlist-service';
 
 @Component({
   selector: 'app-detalis',
@@ -25,6 +26,7 @@ export class Detalis implements OnInit {
   private readonly activeroute = inject(ActivatedRoute);
   private readonly productService = inject(ProductService);
   private readonly cartService=inject(CartService);
+  private readonly wishlistService=inject(WishlistService);
   private readonly toastrService=inject(ToastrService);
 
   @ViewChild('swiperMain') swiperMain!: ElementRef;
@@ -55,6 +57,15 @@ export class Detalis implements OnInit {
       this.cartService.cartnumber.set(value.numOfCartItems);
       this.toastrService.success(value.message.split(" ",3).join(" "),"",{ progressBar: true, closeButton: true})
     },
+   })
+  }
+
+  addtoWishList(id:string):void{
+   this.wishlistService.addproducttowishlist(id).subscribe({
+    next:(value)=> {
+      this.wishlistService.wishListNavNumber.set(value.data.length);
+      this.toastrService.success(value.message.split(" ",3).join(" "),"",{ progressBar: true, closeButton: true})
+    }
    })
   }
 
