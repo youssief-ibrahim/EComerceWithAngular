@@ -29,7 +29,7 @@ userData =signal<any>(null);
   resetCode(data:object):Observable<any>{
     return this._HttpClient.post(`${environment.baseUrl}/api/v1/auth/verifyResetCode`,data)
   }
-   ResetPassword(date:object):Observable<any>{
+  ResetPassword(date:object):Observable<any>{
     return this._HttpClient.put(environment.baseUrl +`/api/v1/auth/resetPassword`,date);
   }
 

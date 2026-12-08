@@ -19,9 +19,7 @@ export class SortProductsPipe implements PipeTransform {
       case 'latest':
       default:
         return sortedProducts.sort(
-          (a, b) =>
-            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-        );
+          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
     }
   }
 }

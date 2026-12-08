@@ -1,9 +1,10 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Component, CUSTOM_ELEMENTS_SCHEMA, inject, OnInit, PLATFORM_ID, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
 import * as AOS from 'aos';
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-slider',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './slider.html',
   styleUrl: './slider.css',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

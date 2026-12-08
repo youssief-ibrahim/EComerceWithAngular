@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../core/services/auth/auth-service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -36,8 +36,6 @@ submitForm(): void {
           this.authService.isLogged.set(true);
           console.log(this.authService.isLogged());
           this.authService.saveUserData();  // id name role creareat expirat
-          // this.cartService.syncCartToServer();
-          // this.syncWishlist();
           this.router.navigate(['/']);
         }
       });
@@ -45,8 +43,5 @@ submitForm(): void {
       this.loginForm.markAllAsTouched();
     }
   }
-
-
-  
 
 }
