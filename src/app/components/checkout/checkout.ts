@@ -2,6 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { OrderService } from '../../core/services/order/order-service';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { CartService } from '../../core/services/cart/cart-service';
 
 @Component({
   selector: 'app-checkout',
@@ -11,6 +12,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 })
 export class Checkout implements OnInit {
   private readonly orderService=inject(OrderService);
+  private readonly cartService=inject(CartService);
   private readonly formBuilder = inject(FormBuilder);
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -55,6 +57,7 @@ ngOnInit(): void {
           .subscribe((res) => {
           
             if (res.status == 'success') {
+             this.cartService.cartnumber.set(0);
               this.router.navigate(['/allorders']);
             }
           });
